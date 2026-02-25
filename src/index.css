@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+
+  --color-bg: #0a0f1e;
+  --color-surface: #111827;
+  --color-surface-2: #1a2234;
+  --color-border: #1f2d45;
+  --color-text: #e8edf5;
+  --color-muted: #6b7a99;
+  --color-accent: #4f8ef7;
+  --color-accent-2: #7c4dff;
+  --color-msg-sent: #2563eb;
+  --color-msg-recv: #1e293b;
+}
+
+@layer base {
+  body {
+    @apply bg-bg text-text font-sans antialiased;
+    user-select: none;
+  }
+}
+
+@layer utilities {
+  /* Dynamic Weather Themes */
+  .theme-predawn { background: linear-gradient(135deg, #0a0610 0%, #1a0a2e 50%, #2d1060 100%); }
+  .theme-sunrise { background: linear-gradient(135deg, #1a0a2e 0%, #c04a1a 40%, #f28c3a 70%, #f5c84a 100%); }
+  .theme-morning { background: linear-gradient(135deg, #1a3a6e 0%, #2d6ab0 50%, #4a9cd4 100%); }
+  .theme-midday { background: linear-gradient(135deg, #1050a8 0%, #2d7bd4 50%, #5aaee8 100%); }
+  .theme-afternoon { background: linear-gradient(135deg, #1a3a6e 0%, #3a6ab0 60%, #c08030 100%); }
+  .theme-sunset { background: linear-gradient(135deg, #1a0a1e 0%, #8b2252 40%, #e8502a 70%, #f5a030 100%); }
+  .theme-evening { background: linear-gradient(135deg, #0c1228 0%, #1a2448 50%, #2a3868 100%); }
+  .theme-night { background: linear-gradient(135deg, #060810 0%, #0c1220 50%, #141e3a 100%); }
+
+  /* Weather Condition Overlays */
+  .weather-rain-overlay {
+    background-image: linear-gradient(160deg, rgba(180,210,255,0.05) 0%, rgba(180,210,255,0.1) 100%);
+  }
+  .weather-storm-overlay {
+    background-image: linear-gradient(160deg, rgba(10,8,16,0.2) 0%, rgba(40,32,58,0.3) 100%);
+  }
+
+  /* Animations */
+  @keyframes rain {
+    0% { transform: translateY(-100vh) rotate(10deg); }
+    100% { transform: translateY(100vh) rotate(10deg); }
+  }
+  .animate-rain {
+    animation: rain 0.6s linear infinite;
+  }
+
+  @keyframes snow {
+    0% { transform: translateY(-10vh) translateX(0); }
+    50% { transform: translateY(45vh) translateX(15px); }
+    100% { transform: translateY(100vh) translateX(0); }
+  }
+  .animate-snow {
+    animation: snow 3s linear infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% { opacity: 0.6; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.1); }
+  }
+  .animate-pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
